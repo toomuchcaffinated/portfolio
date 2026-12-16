@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nikhil, video editor</title>
-<meta name="claude:search" content="Portfolio of Nikhil, a short-form video editor and AI product-ad maker. Visitors play vertical reels, explainers and AI-generated ads, read short notes on the brief and the edit for each piece, see AI product stills, and find how to reach him on WhatsApp. Bold cobalt and yellow design with handwritten margin notes, like an editor's working notebook.">
+<meta name="claude:search" content="Portfolio of Nikhil, a short-form video editor and AI product-ad maker. Visitors play vertical reels, explainers and AI-generated ads, read short notes on the brief and the edit for each piece, filter a grid of client reels, spec ads and AI films, see AI product stills, and find how to reach him on WhatsApp. Bold cobalt and yellow design with handwritten margin notes, like an editor's working notebook.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Sans:wght@400;500;600&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
@@ -81,6 +81,25 @@ figcaption{font-size:14px;color:var(--soft);margin-top:8px}
 .stills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .stills img{border-radius:12px;aspect-ratio:650/900;object-fit:cover;width:100%}
 
+
+/* more work */
+.more{border-top:2px solid var(--ink);padding-top:clamp(32px,4vw,56px)}
+.more .top{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between;margin-bottom:24px}
+.more .top p{color:var(--soft);margin:10px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{font:500 16px "Instrument Sans",sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.grid{columns:250px;column-gap:16px}
+.tile{break-inside:avoid;margin:0 0 22px}
+.tile[hidden]{display:none}
+.tile .clip video{aspect-ratio:auto;object-fit:contain;height:auto}
+.tile h4{font:600 17px/1.3 "Instrument Sans",sans-serif;margin:10px 0 2px}
+.tile p{font-size:15px;color:var(--soft);margin:0}
+.lbl{display:inline-block;font-size:13px;font-weight:600;border-radius:6px;padding:2px 8px;margin-top:8px}
+.lbl.client{background:var(--blue);color:#fff}
+.lbl.spec{background:var(--yel);color:#111}
+.lbl.film,.lbl.ui{border:1px solid var(--line);color:var(--soft)}
+
 /* process */
 .proc{background:var(--yel);color:#111}
 .steps{list-style:none;padding:0;margin:36px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;counter-reset:s}
@@ -153,6 +172,7 @@ nav a:not(.wa){display:none}
         <li>1+ year editing full-time</li>
         <li>Reels, Shorts, explainers</li>
         <li>AI product ads and stills</li>
+        <li>30 videos on this page</li>
       </ul>
       <p class="note hand">Tap any video on this page for sound.</p>
     </div>
@@ -172,7 +192,7 @@ nav a:not(.wa){display:none}
   <div class="wrap">
     <div class="intro">
       <h2>Work, with notes on each cut</h2>
-      <p>Every piece below shipped to a real account. For each one I've written what the brief was, what I actually did, and what I'd do differently today.</p>
+      <p>The first five projects shipped to real accounts. For each one I've written what the brief was, what I actually did, and what I'd do differently today.</p>
     </div>
 
     <article class="proj">
@@ -270,6 +290,23 @@ nav a:not(.wa){display:none}
         <img src="media/beanly-4.jpg" alt="Beanly Lite and Straight Black cans stacked next to a frothy glass on a blue background" loading="lazy">
       </div>
     </article>
+
+    <div class="more" id="more">
+      <div class="top">
+        <div>
+          <h2>More work</h2>
+          <p>Client reels, spec ads and AI films. Tap a video for sound.</p>
+        </div>
+        <div class="chips" role="group" aria-label="Filter videos">
+          <button type="button" id="f-all" data-f="all" aria-pressed="true">All</button>
+          <button type="button" id="f-client" data-f="client" aria-pressed="false">Client work</button>
+          <button type="button" id="f-spec" data-f="spec" aria-pressed="false">Spec ads</button>
+          <button type="button" id="f-film" data-f="film" aria-pressed="false">AI films</button>
+          <button type="button" id="f-ui" data-f="ui" aria-pressed="false">UI motion</button>
+        </div>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
   </div>
 </section>
 
@@ -293,6 +330,7 @@ nav a:not(.wa){display:none}
       <li><b>Do you use AI?</b><span>Yes, for generating product scenes and stills. I always tell you which shots are generated and which are real footage.</span></li>
       <li><b>Who owns the work?</b><span>You do, once it's paid for. I'll only post it here with your OK.</span></li>
       <li><b>What don't you do?</b><span>Long YouTube edits, 3D, and colour grading for film. Others do those better.</span></li>
+      <li><b>What is a spec ad?</b><span>An ad I made on my own for a big brand, to show what I would do with it. Those brands did not hire me, and every one is marked.</span></li>
       <li><b>How fast can you reply?</b><span>Usually within a few hours, on WhatsApp.</span></li>
     </ul>
   </div>
@@ -333,13 +371,49 @@ nav a:not(.wa){display:none}
 
 <footer>
   <div class="wrap">
-    <span>Nikhil, video editor. Every video here is client work, shared with permission.</span>
+    <span>Nikhil, video editor. Client work is shared with permission. Spec ads are marked and were not made for or approved by those brands.</span>
     <span>Last updated December 2026</span>
   </div>
 </footer>
 
 <script>
 {
+
+  const L = {client:'Client work', film:'AI film', ui:'UI motion'};
+  const W = [
+    ['easytailor-explainer','client','Easy Tailor, two friends explain the app','1:16','A festive living room, two friends, and the app on her phone. Built to answer "how does it work?" in plain talk.'],
+    ['vinayaka-wardrobe','client','Vinayaka Saree Showroom, festive wardrobe reel','1:05','A walk through the Bareilly showroom: lehengas, silk sarees, bridal stacks, ending at the shop front.'],
+    ['lakme-spec','spec','Lakmé summer lip range','0:23','Out-of-office summer mood, texture close-ups and a product line-up at the end.','Lakmé'],
+    ['after-dark','film','After Dark, a fashion film','0:15','Night road, a red tail-light, leather in motion. Moody colour from the first frame to the title card.'],
+    ['godrej-spec','spec','Godrej, the old fridge story','1:26','A family\'s fridge breaks down, a visit to the showroom, and a happy ending at home.','Godrej'],
+    ['easytailor-features','client','Easy Tailor, feature walkthrough','0:30','One designed card per feature: 50+ designs, Ask Master Ji, market prices, refer and earn.'],
+    ['anime-hero','film','Anime hero reveal','0:15','A slow build from a dark alley to the hero\'s face, cut to the music.'],
+    ['vinayaka-showroom','client','Vinayaka Saree Showroom, a day at the shop','0:46','From the busy street outside to fabric close-ups, a try-on and the branded bag.'],
+    ['hdfc-spec','spec','HDFC Bank, a new home at Diwali','0:50','A family walks into their new flat and ends the night with sparklers on the balcony.','HDFC Bank'],
+    ['vertical-drama','film','Vertical drama, two-hander','0:15','A heated argument cut like a short drama: reaction shots, close-ups, held looks.'],
+    ['land-story','film','Empty plot to skyline','0:56','A real-estate story: a man looks at open land and sees the city it becomes.'],
+    ['vinayaka-offer','client','Vinayaka Saree Showroom, 5% offer','0:24','Packed saree reveals, a try-on in the trial room, then the WhatsApp offer card.'],
+    ['zapier-spec','spec','Zapier, kinetic type launch','0:22','Typography-led motion: the app list spinning up into "Automate everything".','Zapier'],
+    ['fashion-sketch','film','Sketch to gown','0:11','Black-and-white sketch, cutting and stitching, then the yellow gown in full colour.'],
+    ['clay-fox','film','Clay fox','0:10','A stop-motion-style fox runs from a forest to a cliff edge and into fire.'],
+    ['flow-launch','spec','Flow, product intro','0:10','A clean launch intro: title reveal, landscape UI, laptop shot and logo.','the brand shown'],
+    ['cat-pancakes','film','A cat makes pancakes','0:15','A warm kitchen, a very focused cat, and a stack of pancakes.'],
+    ['barber-cartoon','film','The barber, cartoon short','0:15','A wild beard, a nervous barber and a big reveal in the chair.'],
+    ['cheetah-chase','film','Cheetah chase','0:15','A low, fast chase through the forest at golden hour.'],
+    ['car-dashboard','ui','Car app dashboard','0:11','Vehicle status, tyre pressure and smooth screen-to-screen transitions.'],
+    ['bike-app','ui','Bike ride app','0:12','App icons, fare card and route map animating into place.'],
+    ['reference-cut','film','Reference cut','0:04','A four-second motion study: rain, blur, speed and a face in the crowd.']
+  ];
+  const esc = t => t.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  document.getElementById('grid').innerHTML = W.map(([f,g,t,d,n,b]) =>
+    `<figure class="tile" data-g="${g}"><div class="clip" data-v><video src="media/${f}.mp4" poster="media/${f}.jpg" muted loop playsinline preload="none" aria-label="${esc(t)}"></video></div>`+
+    `<h4>${esc(t)}</h4><p>${esc(n)} ${d}</p>`+
+    `<span class="lbl ${g}">${g==='spec' ? esc('Spec ad, not made for or approved by '+b) : L[g]}</span></figure>`).join('');
+  const chips = [...document.querySelectorAll('.chips button')];
+  for (const c of chips) c.addEventListener('click', () => {
+    chips.forEach(x => x.setAttribute('aria-pressed', x === c));
+    for (const t of document.querySelectorAll('.tile')) t.hidden = c.dataset.f !== 'all' && t.dataset.g !== c.dataset.f;
+  });
   const clips = [...document.querySelectorAll('[data-v]')];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let live = null;
