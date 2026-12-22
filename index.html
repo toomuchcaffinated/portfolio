@@ -4,458 +4,315 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nikhil, video editor</title>
-<meta name="claude:search" content="Portfolio of Nikhil, a short-form video editor and AI product-ad maker. Visitors play vertical reels, explainers and AI-generated ads, read short notes on the brief and the edit for each piece, filter a grid of client reels, spec ads and AI films, see AI product stills, and find how to reach him on WhatsApp. Bold cobalt and yellow design with handwritten margin notes, like an editor's working notebook.">
+<meta name="claude:search" content="Portfolio of Nikhil, a video editor who cuts reels and makes AI ads. The page reads like an unedited take: filler words are crossed out, and one button plays the final cut. Visitors browse client reels, spec ads and AI films on bold colour bands, tap any clip to watch it with sound, and message on WhatsApp.">
+<meta name="description" content="Reels, AI ads and short films by Nikhil. Tap any clip to watch it with sound.">
+<meta property="og:title" content="Nikhil, video editor">
+<meta property="og:description" content="Reels, AI ads and short films. Tap any clip to watch it with sound.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toomuchcaffinated.github.io/portfolio/">
+<meta property="og:image" content="https://toomuchcaffinated.github.io/portfolio/loops/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Sans:wght@400;500;600&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..800&family=Anek+Devanagari:wdth,wght@75..125,400..800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
---bg:light-dark(#ffffff,#0e0f14);
---ink:light-dark(#111216,#ecedf1);
---soft:light-dark(#55576a,#a3a6b6);
---line:light-dark(#e3e4ea,#262833);
---blue:light-dark(#2343d8,#13227a);
---blueink:light-dark(#2343d8,#8fa2ff);
---yel:#ffd23f;
---card:light-dark(#f3f4f8,#171922)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--ink:#17120f;--gold:#ffb81f;--pink:#d5125c;--paper:#fff}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
-img,video{max-width:100%;display:block}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.5 "Anek Latin","Anek Devanagari",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,figure,ul{margin:0;padding:0}
+h1,h2{font-weight:750;font-stretch:88%;letter-spacing:-.025em;line-height:.98;text-wrap:balance}
+img,video{display:block;max-width:100%}
 a{color:inherit}
-h1,h2,h3{font-family:Archivo,"Arial Narrow",sans-serif;font-stretch:72%;font-weight:850;line-height:1.02;margin:0;letter-spacing:-.01em}
-h2{font-size:clamp(34px,5vw,52px)}
-h3{font-size:26px;font-stretch:80%;font-weight:800}
-p{margin:0 0 1em;max-width:62ch}
-.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-.hand{font-family:Kalam,"Comic Sans MS",cursive;font-weight:400;line-height:1.25}
-mark{background:var(--yel);color:#111;padding:0 .2em;border-radius:2px}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.in{max-width:1240px;margin:0 auto;padding-inline:max(4vw,18px)}
+.band{padding-block:clamp(52px,7vw,104px)}
 
-/* nav */
-nav{position:sticky;top:0;z-index:5;background:var(--blue);color:#fff;padding:12px max(5vw,16px);display:flex;gap:20px;align-items:center;flex-wrap:wrap}
-nav b{font-family:Archivo,sans-serif;font-stretch:72%;font-size:24px;font-weight:850;margin-right:auto}
-nav a{text-decoration:none;font-weight:500;padding:8px 0}
-nav a:hover{text-decoration:underline;text-decoration-color:var(--yel);text-decoration-thickness:3px;text-underline-offset:6px}
-nav .wa{background:var(--yel);color:#111;padding:8px 16px;border-radius:999px;font-weight:600}
-nav .wa:hover{text-decoration:none;background:#fff}
+/* the cut */
+del{text-decoration:line-through;text-decoration-thickness:.09em;text-decoration-color:var(--strike,var(--pink));opacity:.5;transition:font-size .45s cubic-bezier(.6,0,.2,1),opacity .25s}
+.final del{font-size:0;opacity:0;letter-spacing:0}
 
-/* hero */
-.hero{background:var(--blue);color:#fff;padding-top:clamp(28px,4vw,56px)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,4vw,64px);align-items:center}
-.hero h1{font-size:clamp(46px,7.4vw,104px)}
-.hero h1 span{display:block}
-.hero p.lede{font-size:clamp(18px,1.7vw,21px);margin-top:24px;max-width:46ch;color:#e6e9ff}
-.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;padding:0;list-style:none}
-.facts li{border:1.5px solid #ffffff66;border-radius:999px;padding:6px 14px;font-size:15px}
-.hero .note{color:var(--yel);font-size:22px;margin-top:28px;transform:rotate(-2deg);max-width:30ch}
-.phones{display:flex;gap:clamp(8px,1.4vw,18px);justify-content:center;align-items:flex-end;position:relative;padding-bottom:8px}
-.phone{flex:1 1 0;max-width:260px;background:#0b0c10;border-radius:26px;padding:7px;box-shadow:0 18px 0 -6px #0003}
-.phone:nth-child(1){transform:rotate(-3deg) translateY(18px)}
-.phone:nth-child(3){transform:rotate(3deg) translateY(30px)}
-.phone video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:20px;background:#222}
-.phones .tag{position:absolute;right:-4px;top:-38px;color:var(--yel);font-size:21px;transform:rotate(4deg)}
-.phones .tag svg{display:inline-block;vertical-align:middle}
+nav{position:sticky;top:0;z-index:5;background:var(--gold)}
+nav .in{display:flex;align-items:center;gap:6px 26px;min-height:60px}
+nav b{font-size:24px;font-weight:750;font-stretch:88%;letter-spacing:-.02em;margin-right:auto}
+nav a{text-decoration:none;padding:10px 0;font-weight:500}
+nav a:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
 
-/* work */
-.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:end;margin-bottom:clamp(32px,4vw,56px)}
-.intro p{color:var(--soft);margin:0}
-.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,60px);padding-block:clamp(32px,4vw,56px);border-top:2px solid var(--ink)}
-.proj.wide{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
-.proj .meta{display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--soft);font-size:15px;margin:10px 0 18px}
-.proj dl{margin:0;display:grid;gap:14px}
-.proj dt{font-weight:600}
-.proj dd{margin:0;color:var(--soft)}
-.proj .aside{margin-top:22px;color:var(--blueink);font-size:20px;transform:rotate(-1deg)}
-.reels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.reels figure{margin:0}
-figcaption{font-size:14px;color:var(--soft);margin-top:8px}
-.clip{position:relative;border-radius:14px;overflow:hidden;background:#000;cursor:pointer}
-.clip video{width:100%;aspect-ratio:9/16;object-fit:cover}
-.reels.two{grid-template-columns:repeat(2,minmax(0,1fr));max-width:560px}
-.snd{position:absolute;left:8px;bottom:8px;border:0;background:#000b;color:#fff;font:600 13px "Instrument Sans",sans-serif;border-radius:999px;padding:0 12px;min-height:34px;cursor:pointer}
-.clip.on .snd{background:var(--yel);color:#111}
-.clip:focus-visible,.snd:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
-.single{max-width:340px}
-.stills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.stills img{border-radius:12px;aspect-ratio:650/900;object-fit:cover;width:100%}
+.hero{background:var(--gold);padding-top:clamp(20px,3.4vw,52px);overflow:hidden}
+.hero h1{font-size:clamp(43px,8.1vw,116px);line-height:.95}
+.under{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;margin-top:clamp(20px,2.4vw,34px)}
+.under p{max-width:44ch;font-size:clamp(18px,1.6vw,21px);line-height:1.4}
+#cut{background:var(--ink);color:#fff;border:0;border-radius:8px;min-height:54px;padding:4px 22px;font-size:19px;font-weight:600;cursor:pointer}
+#cut:hover{background:var(--pink)}
+.strip{display:flex;gap:10px;margin-top:clamp(28px,3.4vw,48px);width:max-content;min-width:100%;justify-content:center;margin-inline:auto}
+.strip .v{width:clamp(136px,15.6vw,232px);border-radius:10px 10px 0 0}
+.strip .v video{aspect-ratio:3/4}
+.stripwrap{overflow-x:auto;scrollbar-width:none}
+.stripwrap::-webkit-scrollbar{display:none}
 
+/* clips */
+.v{position:relative;display:block;width:100%;padding:0;border:0;background:#0003;border-radius:10px;overflow:hidden;cursor:pointer;text-align:left}
+.v video,.v img{width:100%;aspect-ratio:9/16;object-fit:cover;transition:transform .4s}
+.v.w video{aspect-ratio:16/9}
+.v.s video{aspect-ratio:1}
+.v:hover video,.v:hover img{transform:scale(1.03)}
+.v i{position:absolute;left:8px;bottom:8px;display:flex;align-items:center;gap:7px;background:#17120fe0;color:#fff;font-style:normal;font-size:15px;font-weight:600;line-height:1;padding:8px 11px 7px;border-radius:6px}
+.v i::before{content:"";border-left:9px solid var(--gold);border-block:6px solid transparent;margin-top:-2px}
+figcaption{margin-top:9px;font-size:16px;line-height:1.3;font-weight:500}
 
-/* more work */
-.more{border-top:2px solid var(--ink);padding-top:clamp(32px,4vw,56px)}
-.more .top{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between;margin-bottom:24px}
-.more .top p{color:var(--soft);margin:10px 0 0}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips button{font:500 16px "Instrument Sans",sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
-.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.grid{columns:250px;column-gap:16px}
-.tile{break-inside:avoid;margin:0 0 22px}
-.tile[hidden]{display:none}
-.tile .clip video{aspect-ratio:auto;object-fit:contain;height:auto}
-.tile h4{font:600 17px/1.3 "Instrument Sans",sans-serif;margin:10px 0 2px}
-.tile p{font-size:15px;color:var(--soft);margin:0}
-.lbl{display:inline-block;font-size:13px;font-weight:600;border-radius:6px;padding:2px 8px;margin-top:8px}
-.lbl.client{background:var(--blue);color:#fff}
-.lbl.spec{background:var(--yel);color:#111}
-.lbl.film,.lbl.ui{border:1px solid var(--line);color:var(--soft)}
+/* projects */
+.p{background:var(--bg);color:var(--fg)}
+.p h2{font-size:clamp(38px,6.1vw,84px);max-width:16ch}
+.row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.6vw,22px);margin-top:clamp(26px,3.4vw,48px)}
+.note{padding-right:10px}
+.note p{max-width:36ch}
+.note p+p{margin-top:.8em}
+.who{font-weight:700;font-size:20px;line-height:1.25;margin-bottom:12px}
+.n4 .note{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 22px}
+.n4 .note p{margin:0;max-width:52ch}
+.n2 .note{grid-column:span 2}
+.n4 .v img{aspect-ratio:650/875}
+.solo .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:clamp(24px,5vw,80px);align-items:center}
+.solo h2{font-size:clamp(48px,9.4vw,132px)}
+.solo .note{margin-top:28px}
+.solo .note p{max-width:46ch}
 
-/* process */
-.proc{background:var(--yel);color:#111}
-.steps{list-style:none;padding:0;margin:36px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;counter-reset:s}
-.steps li{padding:22px 22px 4px 0;border-top:3px solid #111;position:relative}
-.steps li::before{content:"";position:absolute;top:-9px;left:0;width:15px;height:15px;border-radius:50%;background:#111}
-.steps b{display:block;font-family:Archivo,sans-serif;font-stretch:78%;font-size:24px;font-weight:800;line-height:1.1;margin:6px 0 8px}
-.steps span{display:block;font-size:15px}
-.steps p{font-size:16px;color:#2b2b2b}
-.proc .hand{font-size:22px;margin-top:20px;transform:rotate(-1deg);color:#1b2f9e}
+/* spec and films */
+.head{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px clamp(24px,5vw,80px);align-items:end}
+.head h2{font-size:clamp(38px,6.1vw,84px)}
+.head p{max-width:46ch}
+.spec{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.6vw,22px);margin-top:clamp(26px,3.4vw,48px);align-items:start}
+.spec .pair{display:grid;gap:22px}
+.spec small{display:block;font-size:15px;font-weight:400;color:#5d544e;margin-top:2px}
+.films{background:var(--ink);color:#fff;--strike:var(--gold)}
+.reel{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(16px,2vw,28px) clamp(12px,1.6vw,20px);margin-top:clamp(26px,3.4vw,48px);align-items:start}
+.reel>*{grid-column:span 3}
+.reel>.big{grid-column:span 4}
+.reel .pair{display:grid;gap:16px}
 
-/* honest */
-.honest .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,5vw,80px)}
-.honest ul{margin:0;padding:0;list-style:none}
-.honest li{padding:16px 0;border-bottom:1px solid var(--line)}
-.honest li b{display:block;font-size:18px;margin-bottom:2px}
-.honest li span{color:var(--soft)}
+.talk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:28px clamp(24px,5vw,80px)}
+.talk h2{font-size:clamp(38px,5vw,68px)}
+.talk h3{font-size:24px;line-height:1.2;font-weight:700;margin-bottom:6px}
+.talk li{list-style:none;padding:0 0 26px}
+.talk li+li{border-top:2px solid var(--ink);padding-top:22px}
+.talk p{max-width:60ch}
 
-/* about */
-.about{background:var(--card)}
-.about .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:start}
-.about .hand{font-size:24px;color:var(--blueink);transform:rotate(-1.5deg);margin-top:8px}
-.kit{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none;margin:8px 0 0}
-.kit li{background:var(--bg);border:1px solid var(--line);padding:6px 12px;border-radius:8px;font-size:15px}
+.end{background:var(--pink);color:#fff;--strike:var(--gold)}
+.end h2{font-size:clamp(46px,9vw,128px);line-height:.95}
+.end .under{margin-top:clamp(28px,3.4vw,48px)}
+.wa{background:#fff;color:var(--ink);text-decoration:none;font-weight:700;font-size:21px;border-radius:8px;min-height:58px;padding:8px 26px;display:inline-flex;align-items:center}
+.wa:hover{background:var(--gold)}
+footer{background:var(--pink);color:#fff;font-size:15px;padding-bottom:30px}
+footer .in{display:flex;flex-wrap:wrap;gap:6px 32px;justify-content:space-between}
+footer .in::before{content:"";width:100%;border-top:1px solid #fff6;margin-bottom:12px}
 
-/* contact */
-.contact{background:var(--blue);color:#fff}
-.contact h2{font-size:clamp(40px,6.5vw,88px);max-width:14ch}
-.contact .row{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-top:32px}
-.btn{display:inline-flex;align-items:center;gap:10px;background:var(--yel);color:#111;text-decoration:none;font-weight:600;font-size:18px;padding:14px 24px;border-radius:999px;min-height:52px}
-.btn:hover{background:#fff}
-.contact .num{font-size:20px;font-weight:600}
-.contact p{color:#e6e9ff;margin-top:20px}
-.contact small{display:block;color:#c9d0ff;font-size:14px;margin-top:6px}
-footer{background:var(--blue);color:#c9d0ff;font-size:14px;padding:20px max(5vw,16px) 28px;border-top:1px solid #ffffff2a}
-footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+/* player */
+dialog{border:0;padding:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#0d0a08;color:#fff}
+dialog[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}
+dialog::backdrop{background:#0d0a08}
+#pv{width:100%;height:100%;object-fit:contain;background:#000}
+.bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding:14px max(4vw,16px)}
+.bar div{flex:1 1 260px}
+.bar strong{display:block;font-size:19px;line-height:1.25}
+.bar span{font-size:16px;color:#d9d0c9}
+.bar button{background:#fff2;border:0;border-radius:8px;min-height:46px;padding:2px 18px;font-weight:600;cursor:pointer}
+.bar button:hover{background:#fff4}
+#px{background:var(--gold);color:var(--ink)}
 
-@media(max-width:860px){
-.hero .wrap,.intro,.proj,.proj.wide,.honest .wrap,.about .wrap{grid-template-columns:minmax(0,1fr)}
-.steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}
-.stills{grid-template-columns:repeat(2,minmax(0,1fr))}
-.phones .tag{top:-34px;right:0}
-.hero{padding-top:36px}
-.phones{margin-top:40px}
+@media(max-width:820px){
+nav a.o{display:none}
+.strip{justify-content:start;padding-inline:18px}
+.solo .in,.head,.talk{grid-template-columns:minmax(0,1fr)}
+.solo figure{max-width:300px}
+.row{display:flex;flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:min(-4vw,-18px);padding-inline:max(4vw,18px);scroll-padding-inline:max(4vw,18px);padding-bottom:6px}
+.row figure{flex:0 0 min(62vw,270px);scroll-snap-align:start}
+.row .note{display:none}
+.note.m{display:block;margin-top:20px}
+.spec{grid-template-columns:repeat(2,minmax(0,1fr))}
+.reel>*{grid-column:span 6}
+.reel>.wide{grid-column:span 12}
+.reel>.half{grid-column:span 6}
 }
-@media(max-width:520px){
-nav a:not(.wa){display:none}
-.reels{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.snd{font-size:12px;padding:0 9px;min-height:30px;left:5px;bottom:5px}
-.steps{grid-template-columns:minmax(0,1fr)}
-}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(min-width:821px){.note.m{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}del,.v video,.v img{transition:none}}
 </style>
 </head>
 <body>
 
-<nav aria-label="Main">
+<nav aria-label="Main"><div class="in">
   <b>Nikhil</b>
-  <a href="#work">Work</a>
-  <a href="#process">How I work</a>
-  <a href="#about">About</a>
-  <a class="wa" href="#contact">Message me</a>
-</nav>
+  <a class="o" href="#work">Client work</a>
+  <a class="o" href="#spec">Spec ads</a>
+  <a class="o" href="#films">AI films</a>
+  <a href="#contact"><strong>WhatsApp me</strong></a>
+</div></nav>
 
-<header class="hero band">
-  <div class="wrap">
-    <div>
-      <h1><span>I'm Nikhil.</span><span>I edit reels people</span><span>watch to the end.</span></h1>
-      <p class="lede">Short-form edits for creators, and AI-made product ads for brands. A little over a year of doing this every day, most of it with Stumble. I send what I promised, when I promised it.</p>
-      <ul class="facts">
-        <li>1+ year editing full-time</li>
-        <li>Reels, Shorts, explainers</li>
-        <li>AI product ads and stills</li>
-        <li>30 videos on this page</li>
-      </ul>
-      <p class="note hand">Tap any video on this page for sound.</p>
-    </div>
-    <div class="phones" aria-label="Three vertical reels I edited">
-      <div class="phone"><div class="clip" data-v><video src="media/ask-this.mp4" poster="media/ask-this.jpg" muted loop playsinline preload="metadata" aria-label="Reel: Ask this instead"></video></div></div>
-      <div class="phone"><div class="clip" data-v><video src="media/kings.mp4" poster="media/kings.jpg" muted loop playsinline preload="metadata" aria-label="Reel: The four tarot kings"></video></div></div>
-      <div class="phone"><div class="clip" data-v><video src="media/clean-crate.mp4" poster="media/clean-crate.jpg" muted loop playsinline preload="metadata" aria-label="AI ad: Clean Crate cereal"></video></div></div>
-      <span class="tag hand">real client work
-        <svg width="34" height="26" viewBox="0 0 34 26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M2 4c10 2 20 8 26 18M28 22l1-9M28 22l-9-2"/></svg>
-      </span>
+<header class="hero">
+  <div class="in">
+    <h1>Hi, <del>umm, so basically </del>I'm Nikhil. I edit reels <del>and stuff </del>and make AI ads <del>with, like, prompts </del>for brands.</h1>
+    <div class="under">
+      <button id="cut" type="button" aria-pressed="false">Play the final cut</button>
+      <p id="said" aria-live="polite">More than a year in, including work with Stumble, a marketing agency. Tap any clip on this page to watch it with sound.</p>
     </div>
   </div>
+  <div class="stripwrap"><div class="strip" id="strip"></div></div>
 </header>
 
 <main>
-<section class="band" id="work">
-  <div class="wrap">
-    <div class="intro">
-      <h2>Work, with notes on each cut</h2>
-      <p>The first five projects shipped to real accounts. For each one I've written what the brief was, what I actually did, and what I'd do differently today.</p>
-    </div>
+<div id="work"></div>
 
-    <article class="proj">
-      <div>
-        <h3>A tarot creator's reel series</h3>
-        <div class="meta"><span>Through Stumble</span><span>3 reels shown</span><span>21 to 26 seconds each</span></div>
-        <dl>
-          <dt>The brief</dt>
-          <dd>Phone footage shot at a desk, one take each. Make it hold a scroller past the first two seconds without losing the calm, candle-lit mood the creator is known for.</dd>
-          <dt>What I did</dt>
-          <dd>Cut out every breath and restart, so each line lands on the beat. Word-by-word captions with the key word in colour. Cards pop in on screen exactly when she names them. Chapter tags (Wands, Cups, Swords, Pentacles) so viewers know how long is left and stay for it.</dd>
-          <dt>What I'd change now</dt>
-          <dd>The "Ask this instead" titles use four colours. Two would read faster.</dd>
-        </dl>
-        <p class="aside hand">The "follow for part two" ending is the creator's idea, and it was a good one.</p>
-      </div>
-      <div class="reels">
-        <figure><div class="clip" data-v><video src="media/kings.mp4" poster="media/kings.jpg" muted loop playsinline preload="metadata" aria-label="The four tarot kings"></video></div><figcaption>The four kings, 0:26</figcaption></figure>
-        <figure><div class="clip" data-v><video src="media/ask-this.mp4" poster="media/ask-this.jpg" muted loop playsinline preload="metadata" aria-label="Ask this instead"></video></div><figcaption>Ask this instead, 0:26</figcaption></figure>
-        <figure><div class="clip" data-v><video src="media/message.mp4" poster="media/message.jpg" muted loop playsinline preload="metadata" aria-label="Receive a message"></video></div><figcaption>The message, 0:21</figcaption></figure>
-      </div>
-    </article>
-
-    <article class="proj wide">
-      <div class="reels two">
-        <figure><div class="clip" data-v><video src="media/moon-explainer.mp4" poster="media/moon-explainer.jpg" muted loop playsinline preload="metadata" aria-label="Tarot explainer with halftone collage"></video></div><figcaption>"Send this" collage, 0:43</figcaption></figure>
-        <figure><div class="clip" data-v><video src="media/wheel.mp4" poster="media/wheel.jpg" muted loop playsinline preload="metadata" aria-label="Wheel of Fortune explainer"></video></div><figcaption>Wheel of Fortune, 0:46</figcaption></figure>
-      </div>
-      <div>
-        <h3>Tarot explainers built from card art</h3>
-        <div class="meta"><span>Through Stumble</span><span>Vertical, 9:16</span><span>43 and 46 seconds</span></div>
-        <dl>
-          <dt>The brief</dt>
-          <dd>A voice-over, a little table footage, and a topic. Make the old Rider-Waite card art feel alive and keep every frame readable on a small phone screen.</dd>
-          <dt>What I did</dt>
-          <dd>Built most of each video from scans and stills, cutting back to the real table footage between them: halftone colour washes, slow push-ins on the card details being described, hand-drawn arrows that point at the exact symbol, a struck-through "next week?" for the joke. Big numbered markers so the three-card list is easy to follow.</dd>
-          <dt>What I'd change now</dt>
-          <dd>The Wheel of Fortune piece has one dark section that runs a few seconds long. I'd trim it.</dd>
-        </dl>
-      </div>
-    </article>
-
-    <article class="proj">
-      <div>
-        <h3>Clean Crate, AI-generated cereal ad</h3>
-        <div class="meta"><span>Through Stumble</span><span>Vertical, 0:30</span><span>Fully AI-generated</span></div>
-        <dl>
-          <dt>The brief</dt>
-          <dd>A "morning with the product" ad for a Thai Mango cereal pack, with no shoot budget. It had to look like a real morning, not like AI.</dd>
-          <dt>What I did</dt>
-          <dd>Generated every shot and kept the same woman, the same flat and the same soft window light across all of them. The pack art matches the real product. Then edited it like normal footage: wake up, kitchen, the pour, first bite, back to work.</dd>
-          <dt>What I'd change now</dt>
-          <dd>The milk pour is the shot I'm least happy with. I'd regenerate it with a slower pour.</dd>
-        </dl>
-        <p class="aside hand">Getting her face to stay the same across six shots took longer than the edit.</p>
-      </div>
-      <figure class="single"><div class="clip" data-v><video src="media/clean-crate.mp4" poster="media/clean-crate.jpg" muted loop playsinline preload="metadata" aria-label="Clean Crate cereal ad"></video></div><figcaption>Clean Crate, 0:30</figcaption></figure>
-    </article>
-
-    <article class="proj wide">
-      <div class="reels two">
-        <figure><div class="clip" data-v><video src="media/tailor-ad.mp4" poster="media/tailor-ad.jpg" muted loop playsinline preload="metadata" aria-label="Easy Tailor app ad"></video></div><figcaption>App ad, 0:44</figcaption></figure>
-        <figure><div class="clip" data-v><video src="media/tailor-talk.mp4" poster="media/tailor-talk.jpg" muted loop playsinline preload="metadata" aria-label="Easy Tailor conversation ad"></video></div><figcaption>Handling objections, 2:20</figcaption></figure>
-      </div>
-      <div>
-        <h3>Easy Tailor, two AI-generated ads</h3>
-        <div class="meta"><span>Easy Tailor</span><span>Vertical, 9:16</span><span>Fully AI-generated</span></div>
-        <dl>
-          <dt>The brief</dt>
-          <dd>Explain a stitching service you book from your phone, to people who have always gone to the tailor down the road.</dd>
-          <dt>What I did</dt>
-          <dd>Two different ads. The short one tells the story in scenes: the old tailor's shop, choosing fabric on the sofa, the parcel arriving, chatting with the master on the app, the whole family in new clothes, and the app screen at the end. The long one is about handling objections: two friends on a sofa, one with the doubts people really have, the other answering them. Both women had to look the same in every shot for over two minutes.</dd>
-          <dt>Why two</dt>
-          <dd>The short ad is for people who are scrolling. The conversation is for people who are curious but not convinced yet, and want their doubts answered by someone like them.</dd>
-        </dl>
-        <p class="aside hand">Kept the same blue top on her in every scene of the short ad, so it reads as one person's day.</p>
-      </div>
-    </article>
-
-    <article class="proj">
-      <div>
-        <h3>Beanly, product stills for the store page</h3>
-        <div class="meta"><span>Beanly Coffee</span><span>4 images</span><span>Live on their product page</span></div>
-        <dl>
-          <dt>The brief</dt>
-          <dd>Product shots for the Straight Black and Lite nitro draft coffee cans, for the gallery on the product page.</dd>
-          <dt>What I did</dt>
-          <dd>Made four images with different moods: a night-sky set that matches the "straight" feel of the black can, a clean studio shot with a reflection, an in-hand shot for scale, and a bright blue set for the Lite can with a poured glass. The can labels stay sharp and correct in every image, because a wrong letter on a can is the first thing a customer notices.</dd>
-        </dl>
-      </div>
-      <div class="stills">
-        <img src="media/beanly-1.jpg" alt="Beanly Straight Black can on marble under a starry sky, with a glass of coffee" loading="lazy">
-        <img src="media/beanly-2.jpg" alt="Beanly can on a dark studio background with a reflection" loading="lazy">
-        <img src="media/beanly-3.jpg" alt="A hand holding a Beanly can against a night sky" loading="lazy">
-        <img src="media/beanly-4.jpg" alt="Beanly Lite and Straight Black cans stacked next to a frothy glass on a blue background" loading="lazy">
-      </div>
-    </article>
-
-    <div class="more" id="more">
-      <div class="top">
-        <div>
-          <h2>More work</h2>
-          <p>Client reels, spec ads and AI films. Tap a video for sound.</p>
-        </div>
-        <div class="chips" role="group" aria-label="Filter videos">
-          <button type="button" id="f-all" data-f="all" aria-pressed="true">All</button>
-          <button type="button" id="f-client" data-f="client" aria-pressed="false">Client work</button>
-          <button type="button" id="f-spec" data-f="spec" aria-pressed="false">Spec ads</button>
-          <button type="button" id="f-film" data-f="film" aria-pressed="false">AI films</button>
-          <button type="button" id="f-ui" data-f="ui" aria-pressed="false">UI motion</button>
-        </div>
-      </div>
-      <div class="grid" id="grid"></div>
-    </div>
+<section class="band" id="spec"><div class="in">
+  <div class="head">
+    <h2>Nobody <del>officially </del>asked me to make these.</h2>
+    <p>These are spec ads. I made them on my own to show what I'd do with a big brand. None of these companies hired me or approved them.</p>
   </div>
-</section>
+  <div class="spec" id="specs"></div>
+</div></section>
 
-<section class="band proc" id="process">
-  <div class="wrap">
-    <h2>How a project usually goes</h2>
-    <ol class="steps">
-      <li><span>Day 1</span><b>You send footage and a reference</b><p>A reel you like is more useful than a long brief. I reply the same day with any questions.</p></li>
-      <li><span>Within 48 hours</span><b>First cut</b><p>A full edit, not a rough one, with captions and music in place.</p></li>
-      <li><span>Two rounds</span><b>Your changes</b><p>Voice notes are fine. I make every change you list and tell you if I think one won't work.</p></li>
-      <li><span>Delivery</span><b>Final files</b><p>Exported for each platform, named clearly, with the project file if you want it.</p></li>
-    </ol>
-    <p class="hand">If I'm going to be late, you hear it from me before the deadline, not after.</p>
+<section class="band films" id="films"><div class="in">
+  <div class="head">
+    <h2>A cat, a fox and one <del>very, very </del>bad beard.</h2>
+    <p>Short films made with AI, plus two app animations at the end.</p>
   </div>
-</section>
+  <div class="reel" id="reel"></div>
+</div></section>
 
-<section class="band honest">
-  <div class="wrap">
-    <h2>Straight answers before you ask</h2>
-    <ul>
-      <li><b>Do you use AI?</b><span>Yes, for generating product scenes and stills. I always tell you which shots are generated and which are real footage.</span></li>
-      <li><b>Who owns the work?</b><span>You do, once it's paid for. I'll only post it here with your OK.</span></li>
-      <li><b>What don't you do?</b><span>Long YouTube edits, 3D, and colour grading for film. Others do those better.</span></li>
-      <li><b>What is a spec ad?</b><span>An ad I made on my own for a big brand, to show what I would do with it. Those brands did not hire me, and every one is marked.</span></li>
-      <li><b>How fast can you reply?</b><span>Usually within a few hours, on WhatsApp.</span></li>
-    </ul>
-  </div>
-</section>
-
-<section class="band about" id="about">
-  <div class="wrap">
-    <div>
-      <h2>About me</h2>
-      <p style="margin-top:20px">I got into editing by cutting my own clips, then friends' clips, then a creator's, and a little over a year ago it became my job. Most of that year I've worked with Stumble, editing reels for the creators they work with and making AI product creative for brands.</p>
-      <p>The part I like most is the small stuff nobody notices when it's right: a caption that lands on the beat, a cut on the exact frame a card hits the table, a can label with no AI-mangled letters.</p>
-      <p class="hand">I watch every video on a phone before I send it. That's where your audience watches it.</p>
-    </div>
-    <div>
-      <h3>What I work with</h3>
-      <ul class="kit">
-        <li>Premiere Pro</li><li>After Effects</li><li>CapCut</li><li>AI image generation</li><li>AI video generation</li><li>Photoshop</li>
-      </ul>
-      <p style="margin-top:28px;color:var(--soft)">Formats I deliver most: 9:16 reels, Shorts and explainers, 4:5 feed ads, product stills.</p>
-    </div>
-  </div>
-</section>
-
-<section class="band contact" id="contact">
-  <div class="wrap">
-    <h2>Got footage sitting in a folder?</h2>
-    <p>Send it with one reel you like. I'll tell you honestly whether I'm the right editor for it.</p>
-    <div class="row">
-      <a class="btn" href="https://wa.me/918779600153" target="_blank" rel="noopener">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3Z"/></svg>
-        Message me on WhatsApp
-      </a>
-      <span class="num">+91 87796 00153</span>
-    </div>
-  </div>
-</section>
+<section class="band"><div class="in talk">
+  <h2>Before you ask<del>, kindly revert</del></h2>
+  <ul>
+    <li><h3>Do you use AI?</h3><p>Yes, for the ads and films. I generate the shots, then edit them like any other footage. The tarot reels are a real person at a real desk.</p></li>
+    <li><h3>So have you worked with Lakmé or HDFC Bank?</h3><p>No. Those are spec ads, and they say so. My client work is the first part of this page.</p></li>
+    <li><h3>What should I send you?</h3><p>Your footage, or photos of the product if there's no footage, and one reel you wish was yours. That one reel tells me more than a long brief.</p></li>
+    <li><h3>What will it cost?</h3><p>It depends on the length and what you already have. Message me both and you'll get a price and a date before I start.</p></li>
+  </ul>
+</div></section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <span>Nikhil, video editor. Client work is shared with permission. Spec ads are marked and were not made for or approved by those brands.</span>
-    <span>Last updated December 2026</span>
+<section class="band end" id="contact"><div class="in">
+  <h2>Please <del>do the needful and </del>send me the footage.</h2>
+  <div class="under">
+    <a class="wa" href="https://wa.me/918779600153?text=Hi%20Nikhil%2C%20I%20saw%20your%20portfolio." target="_blank" rel="noopener">Message me on WhatsApp</a>
+    <p>+91 87796 00153</p>
   </div>
-</footer>
+</div></section>
+<footer><div class="in"><span>Nikhil, video editor</span><span>Spec ads were not made for or approved by the brands shown.</span></div></footer>
+
+<dialog id="pl" aria-labelledby="pt">
+  <video id="pv" controls playsinline></video>
+  <div class="bar">
+    <div><strong id="pt"></strong><span id="pn"></span></div>
+    <button type="button" id="pp">Previous</button>
+    <button type="button" id="pq">Next</button>
+    <button type="button" id="px">Close</button>
+  </div>
+</dialog>
 
 <script>
 {
+const $=id=>document.getElementById(id);
+// file: [title, length, line shown in the player, shape]
+const V={
+ 'stumble-audit':['Attention ≠ business','0:51','Reel for Stumble, a marketing agency'],
+ 'kings':['The four kings','0:26','Tarot creator'],
+ 'ask-this':['Stop asking tarot this','0:26','Tarot creator'],
+ 'message':['The message you\'ve been waiting for','0:21','Tarot creator'],
+ 'moon-explainer':['Five cards, one bad feeling','0:43','Tarot explainer'],
+ 'wheel':['The Wheel of Fortune','0:46','Tarot explainer'],
+ 'vinayaka-offer':['Dulhe ki chachi, mami, bhabhi','0:23','Vinayaka Saree Showroom, Bareilly'],
+ 'vinayaka-showroom':['From the street to the shopping bag','0:46','Vinayaka Saree Showroom, Bareilly'],
+ 'vinayaka-wardrobe':['The wedding wardrobe','1:05','Vinayaka Saree Showroom, Bareilly'],
+ 'tailor-ad':['Done with typical stitching?','0:44','Easy Tailor'],
+ 'tailor-talk':['Two friends, every doubt','2:20','Easy Tailor'],
+ 'easytailor-explainer':['The app, explained at home','1:16','Easy Tailor'],
+ 'easytailor-features':['What is Easy Tailor?','0:30','Easy Tailor'],
+ 'clean-crate':['Breakfast at the desk','0:30','The Clean Crate, AI-generated'],
+ 'lakme-spec':['Lakmé','0:23','Spec ad, not made for or approved by Lakmé'],
+ 'godrej-spec':['Godrej','1:26','Spec ad, not made for or approved by Godrej'],
+ 'hdfc-spec':['HDFC Bank','0:50','Spec ad, not made for or approved by HDFC Bank'],
+ 'zapier-spec':['Zapier','0:22','Spec ad, not made for or approved by Zapier','w'],
+ 'flow-launch':['Flow','0:10','Spec ad, not made for or approved by the brand shown','w'],
+ 'clay-fox':['The fox takes a bad shortcut','0:10','AI film','w'],
+ 'cat-pancakes':['A cat makes pancakes, properly','0:15','AI film','w'],
+ 'barber-cartoon':['The beard has to go','0:15','AI film','w'],
+ 'after-dark':['After Dark','0:15','AI film','w'],
+ 'anime-hero':['He finally looks up','0:15','AI film','w'],
+ 'cheetah-chase':['Golden hour, full speed','0:15','AI film','w'],
+ 'reference-cut':['Blink and you miss it','0:04','AI film','w'],
+ 'vertical-drama':['She is not happy with him','0:15','AI film'],
+ 'land-story':['He saw a city in an empty plot','0:56','AI film'],
+ 'fashion-sketch':['Pencil sketch to yellow gown','0:11','AI film'],
+ 'bike-app':['Bike ride app','0:12','App animation','s'],
+ 'car-dashboard':['Car app','0:11','App animation','s']
+};
+const keys=Object.keys(V);
+const esc=t=>t.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const clip=k=>`<button type="button" class="v ${V[k][3]||''}" data-k="${k}" aria-label="Play ${esc(V[k][0])}, ${V[k][1]}"><video src="loops/${k}.mp4" poster="loops/${k}.jpg" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><i>${V[k][1]}</i></button>`;
+const fig=(k,c='',cap='')=>`<figure class="${c}">${clip(k)}<figcaption>${esc(V[k][0])}${cap}</figcaption></figure>`;
+const pic=(f,alt,cap)=>`<figure><div class="v" style="cursor:auto"><img src="loops/${f}.jpg" alt="${esc(alt)}" loading="lazy"></div><figcaption>${esc(cap)}</figcaption></figure>`;
 
-  const L = {client:'Client work', film:'AI film', ui:'UI motion'};
-  const W = [
-    ['easytailor-explainer','client','Easy Tailor, two friends explain the app','1:16','A festive living room, two friends, and the app on her phone. Built to answer "how does it work?" in plain talk.'],
-    ['vinayaka-wardrobe','client','Vinayaka Saree Showroom, festive wardrobe reel','1:05','A walk through the Bareilly showroom: lehengas, silk sarees, bridal stacks, ending at the shop front.'],
-    ['lakme-spec','spec','Lakmé summer lip range','0:23','Out-of-office summer mood, texture close-ups and a product line-up at the end.','Lakmé'],
-    ['after-dark','film','After Dark, a fashion film','0:15','Night road, a red tail-light, leather in motion. Moody colour from the first frame to the title card.'],
-    ['godrej-spec','spec','Godrej, the old fridge story','1:26','A family\'s fridge breaks down, a visit to the showroom, and a happy ending at home.','Godrej'],
-    ['easytailor-features','client','Easy Tailor, feature walkthrough','0:30','One designed card per feature: 50+ designs, Ask Master Ji, market prices, refer and earn.'],
-    ['anime-hero','film','Anime hero reveal','0:15','A slow build from a dark alley to the hero\'s face, cut to the music.'],
-    ['vinayaka-showroom','client','Vinayaka Saree Showroom, a day at the shop','0:46','From the busy street outside to fabric close-ups, a try-on and the branded bag.'],
-    ['hdfc-spec','spec','HDFC Bank, a new home at Diwali','0:50','A family walks into their new flat and ends the night with sparklers on the balcony.','HDFC Bank'],
-    ['vertical-drama','film','Vertical drama, two-hander','0:15','A heated argument cut like a short drama: reaction shots, close-ups, held looks.'],
-    ['land-story','film','Empty plot to skyline','0:56','A real-estate story: a man looks at open land and sees the city it becomes.'],
-    ['vinayaka-offer','client','Vinayaka Saree Showroom, 5% offer','0:24','Packed saree reveals, a try-on in the trial room, then the WhatsApp offer card.'],
-    ['zapier-spec','spec','Zapier, kinetic type launch','0:22','Typography-led motion: the app list spinning up into "Automate everything".','Zapier'],
-    ['fashion-sketch','film','Sketch to gown','0:11','Black-and-white sketch, cutting and stitching, then the yellow gown in full colour.'],
-    ['clay-fox','film','Clay fox','0:10','A stop-motion-style fox runs from a forest to a cliff edge and into fire.'],
-    ['flow-launch','spec','Flow, product intro','0:10','A clean launch intro: title reveal, landscape UI, laptop shot and logo.','the brand shown'],
-    ['cat-pancakes','film','A cat makes pancakes','0:15','A warm kitchen, a very focused cat, and a stack of pancakes.'],
-    ['barber-cartoon','film','The barber, cartoon short','0:15','A wild beard, a nervous barber and a big reveal in the chair.'],
-    ['cheetah-chase','film','Cheetah chase','0:15','A low, fast chase through the forest at golden hour.'],
-    ['car-dashboard','ui','Car app dashboard','0:11','Vehicle status, tyre pressure and smooth screen-to-screen transitions.'],
-    ['bike-app','ui','Bike ride app','0:12','App icons, fare card and route map animating into place.'],
-    ['reference-cut','film','Reference cut','0:04','A four-second motion study: rain, blur, speed and a face in the crowd.']
-  ];
-  const esc = t => t.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  document.getElementById('grid').innerHTML = W.map(([f,g,t,d,n,b]) =>
-    `<figure class="tile" data-g="${g}"><div class="clip" data-v><video src="media/${f}.mp4" poster="media/${f}.jpg" muted loop playsinline preload="none" aria-label="${esc(t)}"></video></div>`+
-    `<h4>${esc(t)}</h4><p>${esc(n)} ${d}</p>`+
-    `<span class="lbl ${g}">${g==='spec' ? esc('Spec ad, not made for or approved by '+b) : L[g]}</span></figure>`).join('');
-  const chips = [...document.querySelectorAll('.chips button')];
-  for (const c of chips) c.addEventListener('click', () => {
-    chips.forEach(x => x.setAttribute('aria-pressed', x === c));
-    for (const t of document.querySelectorAll('.tile')) t.hidden = c.dataset.f !== 'all' && t.dataset.g !== c.dataset.f;
-  });
-  const clips = [...document.querySelectorAll('[data-v]')];
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let live = null;
+$('strip').innerHTML=['tailor-ad','ask-this','stumble-audit','vinayaka-offer','wheel','clean-crate','kings'].map(clip).join('');
 
-  for (const c of clips) {
-    const v = c.querySelector('video');
-    c.tabIndex = 0;
-    c.setAttribute('role', 'button');
-    const b = document.createElement('button');
-    b.className = 'snd';
-    b.type = 'button';
-    b.textContent = 'Sound off';
-    b.tabIndex = -1;
-    c.appendChild(b);
-    c.setAttribute('aria-label', (v.getAttribute('aria-label') || 'Video') + ', play with sound');
+const note=(who,ps)=>`<p class="who">${who}</p>`+ps.map(p=>`<p>${p}</p>`).join('');
+const P=[
+ {solo:1,bg:'#1d1c1a',fg:'#f6eee3',s:'#ff7d45',h:'Attention ≠ business.',k:['stumble-audit'],
+  who:'Stumble, marketing agency',n:['Stumble wanted interior design studios to ask for a free audit. So the reel opens with what they found in Manchester, like one business running 110 ads to two different websites.','Each number shows up as a card while she\'s still saying it. You can follow the whole thing on mute.']},
+ {bg:'#bfdcf2',fg:'#17120f',h:'Every guy you dated is <del>probably </del>one of four kings.',k:['kings','ask-this','message'],
+  who:'A tarot creator',n:['One person, one desk, one deck of cards. Captions carry it on mute, and each king gets a tag so you know how many are left.','In the second one she crosses out the wrong question and gives you a better one. This website stole that idea.']},
+ {bg:'#262a86',fg:'#fff',s:'#ffb81f',h:'Very old cards, <del>finally </del>moving.',k:['moon-explainer','wheel'],
+  who:'Tarot explainers',n:['Almost nobody on camera here, just the card art. So the camera goes into the cards: the snake, the sphinx, the tiny book. Red arrows point at whatever she\'s talking about.']},
+ {bg:'#d5125c',fg:'#fff',s:'#ffb81f',h:'Everyone at the wedding gets a <del>saree </del>box.',k:['vinayaka-offer','vinayaka-showroom','vinayaka-wardrobe'],
+  who:'Vinayaka Saree Showroom, Bareilly',n:['One box for दुल्हे की चाची, one for his mami, one for his bhabhi. Then: "Meanwhile, दुल्हे की दुल्हनिया", taking mirror selfies in a pink lehenga.','The other two walk you through the shop, from the street outside to the bag you leave with.']},
+ {bg:'#b5dcc6',fg:'#17120f',h:'Your tailor lives in your phone<del>, technically</del>.',k:['tailor-ad','tailor-talk','easytailor-explainer','easytailor-features'],
+  who:'Easy Tailor, stitching app. AI-generated ads.',n:['Same app, four ways in. A 44-second story if you\'re scrolling. Two friends going through every doubt if you\'re nearly convinced. Then the app explained at home, and its features on cards.']},
+ {bg:'#ecdcc3',fg:'#17120f',h:'A whole breakfast, and nobody <del>actually </del>cooked.',k:['clean-crate'],pics:[['crate-alarm','An alarm clock on a bedside table in morning light','It starts with the alarm'],['crate-bowl','A spoon lifting mango oats from a bowl','And ends at the bowl']],
+  who:'The Clean Crate, Thai Mango Coconut oats',n:['The alarm, the kitchen, the pour, the first bite. Every shot is AI-generated, and it\'s cut to feel like one normal morning.']},
+ {bg:'#2f0c1d',fg:'#fff',s:'#ffb81f',h:'One can of coffee, four <del>different </del>moods.',k:[],pics:[['beanly-1','Beanly can on a marble slab under a starry sky','Under the stars'],['beanly-2','Beanly can on a dark reflective surface','Alone in the studio'],['beanly-3','A hand holding a Beanly can against the night sky','In the hand'],['beanly-4','Two Beanly cans stacked beside a glass of coffee on blue','Out in the sun']],
+  who:'Beanly Coffee, product images',n:['Nitro draft coffee, for the product page. A different reason to want it in every shot.']}
+];
+$('work').innerHTML=P.map(p=>{
+ const m=p.k.map(k=>fig(k)).join('')+(p.pics||[]).map(x=>pic(...x)).join(''),c=p.k.length+(p.pics||[]).length,t=note(p.who,p.n);
+ const st=`style="--bg:${p.bg};--fg:${p.fg};--strike:${p.s||'#d5125c'}"`;
+ return p.solo?`<section class="p band solo" ${st}><div class="in"><div><h2>${p.h}</h2><div class="note">${t}</div></div>${m}</div></section>`
+ :`<section class="p band" ${st}><div class="in"><h2>${p.h}</h2><div class="note m">${t}</div><div class="row n${c}" tabindex="-1"><div class="note">${t}</div>${m}</div></div></section>`;
+}).join('');
 
-    const toggle = () => {
-      if (live && live !== c) {
-        const lv = live.querySelector('video');
-        lv.muted = true;
-        live.classList.remove('on');
-        live.querySelector('.snd').textContent = 'Sound off';
-      }
-      const on = v.muted;
-      v.muted = !on;
-      c.classList.toggle('on', on);
-      b.textContent = on ? 'Sound on' : 'Sound off';
-      live = on ? c : null;
-      if (on) { v.currentTime = 0; v.play().catch(() => {}); }
-    };
-    c.addEventListener('click', toggle);
-    c.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
-  }
+const sp=(k,l)=>fig(k,'',`<small>${l}</small>`);
+$('specs').innerHTML=sp('lakme-spec','Spec ad. Out of office, lipstick on.')+sp('godrej-spec','Spec ad. The old fridge finally gives up.')+sp('hdfc-spec','Spec ad. A family opens its new front door.')+
+ `<div class="pair">${sp('zapier-spec','Spec ad. All type, no actors.')}${sp('flow-launch','Spec ad. Ten seconds to say hello.')}</div>`;
 
-  const io = new IntersectionObserver(entries => {
-    for (const e of entries) {
-      const v = e.target.querySelector('video');
-      if (e.isIntersecting) { if (!reduce || !v.muted) v.play().catch(() => {}); }
-      else { v.pause(); }
-    }
-  }, { threshold: 0.35 });
-  clips.forEach(c => io.observe(c));
+$('reel').innerHTML=['barber-cartoon','cat-pancakes','clay-fox'].map(k=>fig(k,'big wide')).join('')
+ +['after-dark','anime-hero','cheetah-chase','reference-cut'].map(k=>fig(k,'half')).join('')
+ +['vertical-drama','land-story','fashion-sketch'].map(k=>fig(k,'half')).join('')
+ +`<div class="pair half">${fig('bike-app')}${fig('car-dashboard')}</div>`;
+
+// raw take / final cut
+const words=[...document.querySelectorAll('del')].reduce((n,d)=>n+d.textContent.replace(/[^\p{L}\s]/gu,'').trim().split(/\s+/).length,0);
+const said=$('said').textContent;
+$('cut').addEventListener('click',()=>{
+ const on=document.body.classList.toggle('final');
+ $('cut').setAttribute('aria-pressed',on);
+ $('cut').textContent=on?'Put the umms back':'Play the final cut';
+ $('said').textContent=on?`${words} words gone from this page, and you didn't miss one. That's the job.`:said;
+});
+
+// light silent loops: only while on screen, never for people saving data or motion
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches||navigator.connection?.saveData;
+if(!calm){
+ const io=new IntersectionObserver(es=>{for(const e of es){e.isIntersecting?e.target.play().catch(()=>{}):e.target.pause()}},{threshold:.3});
+ document.querySelectorAll('.v video').forEach(v=>io.observe(v));
+}
+
+// player: the full video loads only here
+const pl=$('pl'),pv=$('pv');let at=0;
+const show=k=>{at=keys.indexOf(k);const[t,,n]=V[k];$('pt').textContent=t;$('pn').textContent=n;pv.poster=`media/${k}.jpg`;pv.src=`media/${k}.mp4`;pv.play().catch(()=>{})};
+const step=d=>show(keys[(at+d+keys.length)%keys.length]);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){if(!pl.open)pl.showModal();show(b.dataset.k)}});
+$('pp').addEventListener('click',()=>step(-1));
+$('pq').addEventListener('click',()=>step(1));
+$('px').addEventListener('click',()=>pl.close());
+pl.addEventListener('close',()=>{pv.pause();pv.removeAttribute('src');pv.load()});
+pl.addEventListener('keydown',e=>{if(e.target===pv)return;if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
 }
 </script>
 </body>
