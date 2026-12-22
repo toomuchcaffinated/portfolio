@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nikhil, video editor</title>
-<meta name="claude:search" content="Portfolio of Nikhil, a video editor who cuts reels and makes AI ads. The page reads like an unedited take: filler words are crossed out, and one button plays the final cut. Visitors browse client reels, spec ads and AI films on a quiet black and white page, tap any clip to watch it with sound, and message on WhatsApp.">
+<meta name="claude:search" content="Portfolio of Nikhil, a video editor who cuts reels and makes AI ads for brands. A quiet black and white page that names who each piece was made for, labels AI-generated and spec work, and explains what happens after a client gets in touch. Visitors tap any of 31 clips to watch it with sound, and message on WhatsApp.">
 <meta name="description" content="Reels, AI ads and short films by Nikhil. Tap any clip to watch it with sound.">
 <meta property="og:title" content="Nikhil, video editor">
 <meta property="og:description" content="Reels, AI ads and short films. Tap any clip to watch it with sound.">
@@ -28,9 +28,8 @@ button{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--ink);outline-offset:4px}
 .in{max-width:1280px;margin:0 auto;padding-inline:max(4vw,20px)}
 
-/* the cut: the only colour on the page */
-del{color:#b9b9b9;text-decoration:line-through;text-decoration-thickness:.055em;text-decoration-color:var(--cut);transition:font-size .5s cubic-bezier(.6,0,.2,1),opacity .25s}
-.final del{font-size:0;opacity:0;letter-spacing:0}
+/* the one cut: the only colour on the page */
+del{color:#b9b9b9;text-decoration:line-through;text-decoration-thickness:.055em;text-decoration-color:var(--cut)}
 
 nav{position:sticky;top:0;z-index:5;background:#fffffff2;border-bottom:1px solid var(--line)}
 nav .in{display:flex;align-items:center;gap:6px 32px;min-height:62px}
@@ -45,6 +44,18 @@ nav a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-
 .btn{display:inline-flex;align-items:center;background:var(--ink);color:#fff;border:1px solid var(--ink);border-radius:2px;min-height:50px;padding:3px 24px 0;font-weight:500;text-decoration:none;cursor:pointer}
 .btn:hover{background:#fff;color:var(--ink)}
 .strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.8vw,24px);margin-top:clamp(48px,6.5vw,96px)}
+
+.names{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 48px;align-items:baseline;margin-top:clamp(28px,3vw,44px)}
+.names p{color:var(--soft);font-size:15px}
+.names ul{display:flex;flex-wrap:wrap;gap:2px 34px;list-style:none}
+.names a{display:inline-block;padding:9px 0;text-decoration:none;font-weight:600;font-size:19px;letter-spacing:-.01em}
+.names a:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.after{padding-top:clamp(72px,9vw,140px)}
+.after h2{font-size:clamp(38px,5.4vw,78px);max-width:14ch}
+.after ol{list-style:none;margin:clamp(36px,4.6vw,68px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.8vw,24px)}
+.after li{border-top:1px solid var(--ink);padding-top:16px}
+.after h3{font-weight:600;font-size:18px;line-height:1.3;margin-bottom:6px}
+.after li p{color:#3d3d3d}
 
 /* clips */
 .v{position:relative;display:block;width:100%;padding:0;border:0;background:#ececec;border-radius:3px;overflow:hidden;cursor:pointer}
@@ -64,7 +75,8 @@ figcaption small{display:block;font-size:14px;color:var(--soft)}
 .p .in::before{content:"";grid-column:1/-1;border-top:1px solid var(--line)}
 .p{padding-bottom:clamp(56px,7.5vw,116px)}
 .p h2{font-size:clamp(30px,3.1vw,44px);line-height:1.1}
-.who{color:var(--soft);font-size:15px;margin-bottom:14px}
+.who{color:var(--soft);font-size:15px;line-height:1.4;margin-bottom:18px}
+.who b{display:block;color:var(--ink);font-weight:600;font-size:17px}
 .note{margin-top:20px;color:#3d3d3d;max-width:40ch}
 .note p+p{margin-top:.8em}
 .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.8vw,24px)}
@@ -82,7 +94,6 @@ figcaption small{display:block;font-size:14px;color:var(--soft)}
 .spec{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.8vw,24px);align-items:start}
 .pair{display:grid;gap:26px}
 .films{background:#0e0e0e;color:#f3f3f3;--soft:#9a9a9a;padding-block:clamp(72px,9vw,140px)}
-.films del{color:#5c5c5c}
 .films .v{background:#1c1c1c}
 .films :focus-visible{outline-color:#fff}
 .reel{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(26px,3vw,44px) clamp(12px,1.8vw,24px);align-items:start}
@@ -123,10 +134,12 @@ nav a.o{display:none}
 .strip .v{flex:0 0 min(44vw,220px);scroll-snap-align:start}
 .lead .row figure{flex-basis:min(76vw,320px)}
 .spec{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}
+.names{grid-template-columns:minmax(0,1fr)}
+.after ol{grid-template-columns:minmax(0,1fr);gap:26px}
 .reel>*{grid-column:span 6}
 .reel>.big{grid-column:span 12}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}del,button.v::after{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}button.v::after{transition:none}}
 </style>
 </head>
 <body>
@@ -141,12 +154,15 @@ nav a.o{display:none}
 
 <header class="hero">
   <div class="in">
-    <h1>Hi, <del>umm, so basically </del>I'm Nikhil. I edit reels <del>and stuff </del>and make AI ads <del>with, like, prompts </del>for brands.</h1>
+    <h1>Hi, <del>umm, so basically </del>I'm Nikhil. I edit reels and make AI ads for brands.</h1>
     <div class="under">
-      <button id="cut" class="btn" type="button" aria-pressed="false">Play the final cut</button>
-      <p id="said" aria-live="polite">More than a year in, including work with Stumble, a marketing agency. Tap any clip on this page to watch it with sound.</p>
+      <a class="btn" href="https://wa.me/918779600153?text=Hi%20Nikhil%2C%20I%20saw%20your%20portfolio." target="_blank" rel="noopener">Message me on WhatsApp</a>
+      <p>More than a year in, including work with Stumble, a marketing agency.<br>+91 87796 00153</p>
     </div>
     <div class="strip" id="strip"></div>
+    <div class="names"><p>Work on this page for</p><ul>
+      <li><a href="#stumble">Stumble</a></li><li><a href="#vinayaka">Vinayaka Saree Showroom</a></li><li><a href="#easytailor">Easy Tailor</a></li><li><a href="#cleancrate">The Clean Crate</a></li><li><a href="#beanly">Beanly Coffee</a></li>
+    </ul></div>
   </div>
 </header>
 
@@ -155,7 +171,7 @@ nav a.o{display:none}
 
 <section id="spec"><div class="in">
   <div class="head">
-    <h2>Nobody <del>officially </del>asked me to make these.</h2>
+    <h2>Nobody asked me to make these.</h2>
     <p>These are spec ads. I made them on my own to show what I'd do with a big brand. None of these companies hired me or approved them.</p>
   </div>
   <div class="spec" id="specs"></div>
@@ -167,6 +183,16 @@ nav a.o{display:none}
     <p>Short films made with AI, plus two app animations at the end.</p>
   </div>
   <div class="reel" id="reel"></div>
+</div></section>
+
+<section><div class="in after">
+  <h2>What happens after you message me</h2>
+  <ol>
+    <li><h3>You send what you have</h3><p>Footage or product photos, and one reel you like the look of.</p></li>
+    <li><h3>I reply with a price and a date</h3><p>You know both before any work starts.</p></li>
+    <li><h3>You watch the first cut</h3><p>Tell me what's off in plain words. I'll fix it.</p></li>
+    <li><h3>You get the finished video</h3><p>Ready to post.</p></li>
+  </ol>
 </div></section>
 
 <section><div class="in talk">
@@ -181,10 +207,10 @@ nav a.o{display:none}
 </main>
 
 <section class="end" id="contact"><div class="in">
-  <h2>Please <del>do the needful and </del>send me the footage.</h2>
+  <h2>Send me the footage.</h2>
   <div class="under">
     <a class="btn" href="https://wa.me/918779600153?text=Hi%20Nikhil%2C%20I%20saw%20your%20portfolio." target="_blank" rel="noopener">Message me on WhatsApp</a>
-    <p>+91 87796 00153</p>
+    <p>It's just me. You message me, and I do the work.<br><a href="tel:+918779600153">+91 87796 00153</a></p>
   </div>
 </div></section>
 <footer><div class="in"><span>Nikhil, video editor</span><span>Spec ads were not made for or approved by the brands shown.</span></div></footer>
@@ -246,23 +272,23 @@ $('strip').innerHTML=['land-story','tailor-ad','kings','vinayaka-wardrobe'].map(
 
 const P=[
  {solo:1,h:'Attention ≠ business.',k:['stumble-audit'],
-  who:'Stumble, marketing agency',n:['Stumble wanted interior design studios to ask for a free audit. So the reel opens with what they found in Manchester, like one business running 110 ads to two different websites.','Each number shows up as a card while she\'s still saying it. You can follow the whole thing on mute.']},
- {h:'Every guy you dated is <del>probably </del>one of four kings.',k:['kings','ask-this','message'],
-  who:'A tarot creator',n:['One person, one desk, one deck of cards. Captions carry it on mute, and each king gets a tag so you know how many are left.','In the second one she crosses out the wrong question and gives you a better one. This website stole that idea.']},
+  id:'stumble',who:'<b>Stumble</b>Marketing agency. One reel.',n:['Stumble wanted interior design studios to ask for a free audit. So the reel opens with what they found in Manchester, like one business running 110 ads to two different websites.','Each number shows up as a card while she\'s still saying it. You can follow the whole thing on mute.']},
+ {h:'Every guy you dated is one of four kings.',k:['kings','ask-this','message'],
+  id:'tarot',who:'<b>Tarot creator</b>Three reels. A real person on camera.',n:['One person, one desk, one deck of cards. Captions carry it on mute, and each king gets a tag so you know how many are left.','In the second one she crosses out the wrong question and gives you a better one. The crossed-out line at the top of this page comes from here.']},
  {h:'Very old cards, moving.',k:['moon-explainer','wheel'],
-  who:'Tarot explainers',n:['Almost nobody on camera here, just the card art. So the camera goes into the cards: the snake, the sphinx, the tiny book. Red arrows point at whatever she\'s talking about.']},
- {h:'Everyone at the wedding gets a <del>saree </del>box.',k:['vinayaka-offer','vinayaka-showroom','vinayaka-wardrobe'],
-  who:'Vinayaka Saree Showroom, Bareilly',n:['One box for दुल्हे की चाची, one for his mami, one for his bhabhi. Then: "Meanwhile, दुल्हे की दुल्हनिया", taking mirror selfies in a pink lehenga.','The other two walk you through the shop, from the street outside to the bag you leave with.']},
+  id:'explainers',who:'<b>Tarot explainers</b>Two videos, built from the card art.',n:['Almost nobody on camera here, just the card art. So the camera goes into the cards: the snake, the sphinx, the tiny book. Red arrows point at whatever she\'s talking about.']},
+ {h:'Everyone at the wedding gets a box.',k:['vinayaka-offer','vinayaka-showroom','vinayaka-wardrobe'],
+  id:'vinayaka',who:'<b>Vinayaka Saree Showroom</b>Bareilly. Three reels.',n:['One box for दुल्हे की चाची, one for his mami, one for his bhabhi. Then: "Meanwhile, दुल्हे की दुल्हनिया", taking mirror selfies in a pink lehenga.','The other two walk you through the shop, from the street outside to the bag you leave with.']},
  {h:'Your tailor lives in your phone.',k:['tailor-ad','tailor-talk','easytailor-explainer','easytailor-features'],
-  who:'Easy Tailor, stitching app. AI-generated ads.',n:['Same app, four ways in. A 44-second story if you\'re scrolling. Two friends going through every doubt if you\'re nearly convinced. Then the app explained at home, and its features on cards.']},
+  id:'easytailor',who:'<b>Easy Tailor</b>Stitching app. Four AI-generated ads.',n:['Same app, four ways in. A 44-second story if you\'re scrolling. Two friends going through every doubt if you\'re nearly convinced. Then the app explained at home, and its features on cards.']},
  {h:'A whole breakfast, and nobody cooked.',k:['clean-crate'],pics:[['crate-alarm','An alarm clock on a bedside table in morning light','It starts with the alarm'],['crate-bowl','A spoon lifting mango oats from a bowl','And ends at the bowl']],
-  who:'The Clean Crate, Thai Mango Coconut oats',n:['The alarm, the kitchen, the pour, the first bite. Every shot is AI-generated, and it\'s cut to feel like one normal morning.']},
+  id:'cleancrate',who:'<b>The Clean Crate</b>Thai Mango Coconut oats. One AI-generated ad.',n:['The alarm, the kitchen, the pour, the first bite. Every shot is AI-generated, and it\'s cut to feel like one normal morning.']},
  {h:'One can of coffee, four moods.',k:[],pics:[['beanly-1','Beanly can on a marble slab under a starry sky','Under the stars'],['beanly-2','Beanly can on a dark reflective surface','Alone in the studio'],['beanly-3','A hand holding a Beanly can against the night sky','In the hand'],['beanly-4','Two Beanly cans stacked beside a glass of coffee on blue','Out in the sun']],
-  who:'Beanly Coffee, product images',n:['Nitro draft coffee, for the product page. A different reason to want it in every shot.']}
+  id:'beanly',who:'<b>Beanly Coffee</b>Four product images.',n:['Nitro draft coffee, for the product page. A different reason to want it in every shot.']}
 ];
 $('work').innerHTML=P.map(p=>{
  const c=p.k.length+(p.pics||[]).length;
- return `<section class="p${p.solo?' lead':''}"><div class="in"><div><p class="who">${p.who}</p><h2>${p.h}</h2><div class="note">${p.n.map(x=>`<p>${x}</p>`).join('')}</div></div><div class="row n${c}">${p.k.map(k=>fig(k)).join('')}${(p.pics||[]).map(x=>pic(...x)).join('')}</div></div></section>`;
+ return `<section id="${p.id}" class="p${p.solo?' lead':''}"><div class="in"><div><p class="who">${p.who}</p><h2>${p.h}</h2><div class="note">${p.n.map(x=>`<p>${x}</p>`).join('')}</div></div><div class="row n${c}">${p.k.map(k=>fig(k)).join('')}${(p.pics||[]).map(x=>pic(...x)).join('')}</div></div></section>`;
 }).join('');
 
 const sp=(k,l)=>fig(k,'',`<small>${l}</small>`);
@@ -273,16 +299,6 @@ $('reel').innerHTML=['barber-cartoon','cat-pancakes','clay-fox'].map(k=>fig(k,'b
  +['after-dark','anime-hero','cheetah-chase','reference-cut'].map(k=>fig(k,'half')).join('')
  +['vertical-drama','land-story','fashion-sketch'].map(k=>fig(k,'half')).join('')
  +`<div class="pair half">${fig('bike-app')}${fig('car-dashboard')}</div>`;
-
-// raw take / final cut
-const words=[...document.querySelectorAll('del')].reduce((n,d)=>n+d.textContent.replace(/[^\p{L}\s]/gu,'').trim().split(/\s+/).length,0);
-const said=$('said').textContent;
-$('cut').addEventListener('click',()=>{
- const on=document.body.classList.toggle('final');
- $('cut').setAttribute('aria-pressed',on);
- $('cut').textContent=on?'Put the umms back':'Play the final cut';
- $('said').textContent=on?`${words} words gone from this page, and you didn't miss one. That's the job.`:said;
-});
 
 // one clip moves at a time: the one under the pointer, or the one nearest the middle of the screen
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches||navigator.connection?.saveData;
